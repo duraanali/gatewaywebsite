@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorizer - Gateway STEM Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #2c3e50;
+            line-height: 1.7;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .gateway-container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Compact Header Section */
+        .gateway-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin: 0;
+        }
+
+        .gateway-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483406468-H85P5YA9904KUZZWKB77/Kindergarten+Reading+Table.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .gateway-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .gateway-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white !important;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .gateway-header-accent {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Main Content */
+        .gateway-authorizer {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gateway-authorizer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        .gateway-authorizer-info {
+            flex: 1;
+        }
+
+        .gateway-authorizer-info h2 {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .gateway-authorizer-info p {
+            font-size: 1.1rem;
+            color: #5a6c7d;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .gateway-authorizer-info ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+
+        .gateway-authorizer-info ul li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            color: #5a6c7d;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .gateway-authorizer-info ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00BFFF;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .gateway-authorizer-info strong {
+            color: #DC143C;
+            font-weight: 600;
+        }
+
+        .gateway-authorizer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid;
+            border-image: linear-gradient(to right, #DC143C, #00BFFF, #4CAF50) 1;
+        }
+
+        .gateway-authorizer-logo img {
+            max-width: 100%;
+            height: auto;
+            max-height: 150px;
+            object-fit: contain;
+        }
+
+        /* Contact Card */
+        .gateway-contact-card {
+            background: #f5f7fa;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 3rem;
+        }
+
+        .gateway-contact-card h3 {
+            font-size: 1.75rem;
+            color: #DC143C;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(to right, #DC143C, #00BFFF, #4CAF50) 1;
+        }
+
+        .gateway-contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .gateway-contact-item {
+            text-align: center;
+        }
+
+        .gateway-contact-item h4 {
+            font-size: 1rem;
+            color: #1e3c72;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gateway-contact-item p,
+        .gateway-contact-item a {
+            font-size: 1.05rem;
+            color: #5a6c7d;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .gateway-contact-item a {
+            color: #00BFFF;
+            transition: color 0.2s ease;
+        }
+
+        .gateway-contact-item a:hover {
+            color: #DC143C;
+        }
+
+        .gateway-contact-item strong {
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        /* Reports & Documents Section */
+        .gateway-reports-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 3rem;
+        }
+
+        .gateway-reports-section h3 {
+            font-size: 1.75rem;
+            color: #DC143C;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(to right, #DC143C, #00BFFF, #4CAF50) 1;
+        }
+
+        .gateway-reports-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gateway-report-item {
+            background: #f5f7fa;
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #00BFFF;
+        }
+
+        .gateway-report-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            border-left-color: #DC143C;
+        }
+
+        .gateway-report-item a {
+            text-decoration: none;
+            color: #1e3c72;
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .gateway-report-item a::before {
+            content: '📄';
+            font-size: 1.5rem;
+        }
+
+        .gateway-report-item a:hover {
+            color: #DC143C;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .gateway-authorizer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .gateway-authorizer-logo {
+                order: -1;
+            }
+
+            .gateway-contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gateway-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .gateway-header h1 {
+                font-size: 2rem;
+            }
+
+            .gateway-authorizer {
+                padding: 3rem 1.5rem;
+            }
+
+            .gateway-authorizer-info h2 {
+                font-size: 1.75rem;
+            }
+
+            .gateway-contact-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Compact Header -->
+    <section class="gateway-header">
+        <div class="gateway-header-content">
+            <h1>Authorizer</h1>
+            <div class="gateway-header-accent"></div>
+        </div>
+    </section>
+
+    <div class="gateway-container">
+        <!-- Main Content -->
+        <section class="gateway-authorizer">
+            <div class="gateway-authorizer-grid">
+                <div class="gateway-authorizer-info">
+                    <h2>Pillsbury United Communities</h2>
+                    <p>Gateway STEM Academy is authorized by <strong>Pillsbury United Communities (PUC)</strong>. PUC
+                        creates choice, change, and connection.</p>
+
+                    <p><strong>PUC charter schools:</strong></p>
+                    <ul>
+                        <li>offer bold and innovative educational strategies;</li>
+                        <li>provide an environment that promotes respect for all students and their individual
+                            identities; and</li>
+                        <li>engage students in academic and authentic learning opportunities, service learning, and
+                            personal development.</li>
+                    </ul>
+                </div>
+
+                <div class="gateway-authorizer-logo">
+                    <img src="https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483413690-OQA583T66KPX3JHBSJTH/blobid0.jpg"
+                        alt="Pillsbury United Communities">
+                </div>
+            </div>
+
+            <!-- Contact Information Card -->
+            <div class="gateway-contact-card">
+                <h3>Contact Information</h3>
+                <div class="gateway-contact-info">
+                    <div class="gateway-contact-item">
+                        <h4>Organization</h4>
+                        <p><a href="https://pillsburyunited.org/programs/charter-schools/" target="_blank"
+                                rel="noopener noreferrer">Pillsbury United Communities<br>Office of Public Charter Schools</a></p>
+                    </div>
+                    <div class="gateway-contact-item">
+                        <h4>Address</h4>
+                        <p>1701 Oak Park Avenue North<br>Minneapolis, Minnesota 55411</p>
+                    </div>
+                    <div class="gateway-contact-item">
+                        <h4>Authorizing Manager</h4>
+                        <p><strong>Sawsan Natsheh</strong><br>Authorizing Manager</p>
+                    </div>
+                    <div class="gateway-contact-item">
+                        <h4>Email</h4>
+                        <p><a href="mailto:SawsanN@pillsburyunited.org">SawsanN@pillsburyunited.org</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports & Documents Section -->
+            <div class="gateway-reports-section">
+                <h3>Reports & Documents</h3>
+                <div class="gateway-reports-list">
+                    <div class="gateway-report-item">
+                        <a href="https://www.gatewaystemacademy.org/s/QSR-Report-2025_Gatewaydocx-1.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">QSR Report</a>
+                    </div>
+                    <div class="gateway-report-item">
+                        <a href="https://pillsburyunited.org/wp-content/uploads/2025/10/Gateway-Stem-Academy.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">Gateway STEM Academy Report</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

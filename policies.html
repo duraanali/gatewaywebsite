@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Policies - Gateway STEM Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gateway-red: #DC143C;
+            --gateway-cyan: #00BFFF;
+            --gateway-green: #4CAF50;
+            --gateway-dark-blue: #1e3c72;
+            --gateway-light-blue: #2a5298;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .gateway-container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .gateway-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 4px solid;
+            border-image: linear-gradient(to right, var(--gateway-red), var(--gateway-cyan), var(--gateway-green)) 1;
+        }
+
+        .gateway-header h1 {
+            font-size: 2.75rem;
+            color: var(--gateway-dark-blue);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .gateway-header p {
+            font-size: 1.1rem;
+            color: #5a6c7d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .gateway-policies-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gateway-policy-series {
+            margin-bottom: 3.5rem;
+        }
+
+        .gateway-series-title {
+            font-size: 1.75rem;
+            color: var(--gateway-dark-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(to right, var(--gateway-red), var(--gateway-cyan), var(--gateway-green)) 1;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .gateway-policy-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .gateway-policy-item {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .gateway-policy-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--gateway-cyan);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .gateway-policy-item a {
+            color: var(--gateway-light-blue);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .gateway-policy-item a:hover {
+            color: var(--gateway-red);
+            text-decoration: underline;
+            transform: translateX(3px);
+        }
+
+        .gateway-policy-number {
+            font-weight: 600;
+            color: var(--gateway-red);
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .gateway-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .gateway-header h1 {
+                font-size: 2rem;
+            }
+
+            .gateway-series-title {
+                font-size: 1.5rem;
+            }
+
+            .gateway-policy-item a {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gateway-container">
+      
+
+        <div class="gateway-policies-content" id="gateway-policies-container">
+            <!-- Policies will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        const gatewayPoliciesData = {
+            "100": {
+                "title": "School District",
+                "policies": [
+                    {
+                        "number": "102",
+                        "name": "Equal Educational Opportunity",
+                        "url": "/s/EQUAL_-_EDUCATION_-_OPPORTUNITY_-_POLICY.pdf"
+                    }
+                ]
+            },
+            "200": {
+                "title": "School Board",
+                "policies": [
+                    {
+                        "number": "208",
+                        "name": "Development, Adoption, and Implementation of Policies",
+                        "url": "/s/Policy-of-Developing-Policies.pdf"
+                    },
+                    {
+                        "number": "210.1",
+                        "name": "CONFLICT OF INTEREST – SCHOOL BOARD MEMBERS",
+                        "url": "https://www.gatewaystemacademy.org/s/ConflictofInterestPolicy-3-3-1.docx"
+                    },
+                    {
+                        "number": "215",
+                        "name": "Gateway Board of Directors Election Policy and Procedure",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Board-of-Directors-Election-Policy-and-Procedure-3.docx"
+                    }
+                ]
+            },
+            "300": {
+                "title": "Administration",
+                "policies": [
+                    {
+                        "number": "304",
+                        "name": "Leader Evaluation Process Policy",
+                        "url": "/s/Gateway-School-Leader-Evaluation-Process-Policy-83024docx.pdf"
+                    }
+                ]
+            },
+            "400": {
+                "title": "Employees/Personnel",
+                "policies": [
+                    {
+                        "number": "402",
+                        "name": "Group Health Insurance Coverage Purchasing Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-STEM-Group-Health-Insurance-Coverage-Purchasing-Policy-No-402.docx"
+                    },
+                    {
+                        "number": "402",
+                        "name": "EMPLOYEE DISABILITY NONDISCRIMINATION POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-402-Employee-Disability-Nondiscrimination-1.pdf"
+                    },
+                    {
+                        "number": "404",
+                        "name": "Employee and Service Provider Background Check Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-STEM-404-Employment-Background-Checks-Policy-1.docx"
+                    },
+                    {
+                        "number": "407",
+                        "name": "EMPLOYEE RIGHT TO KNOW – EXPOSURE TO HAZARDOUS SUBSTANCES",
+                        "url": "https://www.gatewaystemacademy.org/s/407-Gateway-Employee-Right-To-Know-Hazardous-Substance-Exposure-1.pdf"
+                    },
+                    {
+                        "number": "409",
+                        "name": "Public Data Access Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Public-Data-Access-Policy-409-3.docx"
+                    },
+                    {
+                        "number": "412",
+                        "name": "Expense Reimbursement",
+                        "url": "https://www.gatewaystemacademy.org/s/GSA-Expense-Reimbursement-Policy-1-2.docx"
+                    },
+                    {
+                        "number": "413",
+                        "name": "Harassment and Violence Prohibition Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/413-Gateway-Harassment-Violence-Prohibition-Policydocx-1-1.docx"
+                    },
+                    {
+                        "number": "415",
+                        "name": "Whistleblower Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-STEM-Whistleblower-Policy-415-1-2.docx"
+                    },
+                    {
+                        "number": "417",
+                        "name": "GATEWAY STEM ACADEMY CHEMICAL USE AND ABUSE",
+                        "url": "https://www.gatewaystemacademy.org/s/417-Chemical-Use-and-Abuse-1-1.docx"
+                    },
+                    {
+                        "number": "426",
+                        "name": "GATEWAY STEM ACADEMY NEPOTISM IN EMPLOYMENT POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/_Nepotism-Policy-426-2.docx"
+                    },
+                    {
+                        "number": "427",
+                        "name": "Workload Limits for Certain Special Education Teachers",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-STEM-427-Workload-Limits-for-Certain-Special-Education-Teachers-3.docx"
+                    },
+                    {
+                        "number": "439",
+                        "name": "EQUAL EMPLOYMENT OPPORTUNITY POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/EQUAL__EMPLOYMENT__OPPORTUNITY__POLICY-2-1-1.docx"
+                    }
+                ]
+            },
+            "500": {
+                "title": "Students",
+                "policies": [
+                    {
+                        "number": "504",
+                        "name": "Student Dress and Appearance",
+                        "url": "/s/STUDENT-DRESS-AND-APPEARANCE.pdf"
+                    },
+                    {
+                        "number": "506",
+                        "name": "GATEWAY STEM ACADEMY STUDENT DISCIPLINE POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Student-Discipline-Policy-51225-1.docx"
+                    },
+                    {
+                        "number": "507",
+                        "name": "Pupil Fair Dismissal Process",
+                        "url": "/s/507-Pupil-Fair-Dismissal-Processdocx.pdf"
+                    },
+                    {
+                        "number": "509",
+                        "name": "GATEWAY STEM ACADEMY ADMISSION AND LOTTERY POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/GatewayAdmissionandEnrollmentPolicy-2-4-1.docx"
+                    },
+                    {
+                        "number": "510",
+                        "name": "Early Admission to Kindergarten Screening Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/GatewaySTEMAcademyEarlyAdmissionPolicy-1.docx"
+                    },
+                    {
+                        "number": "511",
+                        "name": "GATEWAY STUDENT FUNDRAISING POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Fundraising-Policy-2.docx"
+                    },
+                    {
+                        "number": "512",
+                        "name": "School-Sponsored Student Publications and Activities",
+                        "url": "/s/535_Student_Journalism_Policydocx.pdf"
+                    },
+                    {
+                        "number": "514",
+                        "name": "Gateway Stem Academy Bullying Prohibition Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/GSA-Bullying-Policy-1-3.docx"
+                    },
+                    {
+                        "number": "515",
+                        "name": "Record Retention and Destruction Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-515-Records-Retention-and-Destruction-Policy-5docx.pdf"
+                    },
+                    {
+                        "number": "522",
+                        "name": "GATEWAY STEM ACADEMY TITLE IX NONDISCRIMINATION AND GRIEVANCE PROCEDURE POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Title-IX-and-Grievance-Procedure-policy-2.docx"
+                    },
+                    {
+                        "number": "523",
+                        "name": "Gateway STEM Academy Student Personal Electronic Devices Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-523-Student-Personal-Electronic-Policy-3.docx"
+                    },
+                    {
+                        "number": "525",
+                        "name": "Concussion Management Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-525-Concussion-Management-Policy-2.docx"
+                    },
+                    {
+                        "number": "531",
+                        "name": "Gateway STEM Academy Pledge of Allegiance Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/GatewaySTEMPledgeofAllegiancePolicy513-1-3.docx"
+                    },
+                    {
+                        "number": "536",
+                        "name": "STUDENT FEE POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-STEM-536-Student-Fee-Policy-1.docx"
+                    },
+                    {
+                        "number": "532",
+                        "name": "Use of Peace Officers and Crisis Teams to Remove IEP Students",
+                        "url": "/s/_532-USE-OF-PEACE-OFFICERS-TO-REMOVE-STUDENT-WITH-IEPS-FROM-SCHOOL-GROUNDdocx.pdf"
+                    },
+                    {
+                        "number": "534",
+                        "name": "School Meals Policy",
+                        "url": "/s/School-Meals-Policy-1.pdf"
+                    },
+                    {
+                        "number": "535",
+                        "name": "Prohibition of Malicious and Sadistic Conduct Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Malicious-and-Sadistic-Conduct-Policy-535-3.docx"
+                    },
+                    {
+                        "number": "538",
+                        "name": "GATEWAY STEM ACADEMY LIBRARY MATERIALS POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Library-Materials-Policy-1.docx"
+                    },
+                    {
+                        "number": "566",
+                        "name": "WELLNESS POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/GSAWellnessPolicy-1-4.docx"
+                    }
+                ]
+            },
+            "600": {
+                "title": "Education Programs",
+                "policies": [
+                    {
+                        "number": "603",
+                        "name": "Curriculum Development",
+                        "url": "/s/_Curriculum-Review-Development-and-Implementation-and-WBWF-Policy-603docx.pdf"
+                    },
+                    {
+                        "number": "609",
+                        "name": "Religious Accommodation Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-STEM-Religious-Accommodation-Policy-609-2-1.docx"
+                    },
+                ]
+            },
+            "700": {
+                "title": "Business Operations",
+                "policies": [
+                    {
+                        "number": "701",
+                        "name": "Gateway STEM Academy FUND BALANCE POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Fund-Balance-Policy-701-1.docx"
+                    },
+                    {
+                        "number": "702",
+                        "name": "Segregation Of Duties Policy",
+                        "url": "/s/Segregation-of-Duties-Policy.pdf"
+                    },
+                    {
+                        "number": "706",
+                        "name": "Gateway STEM Academy Acceptance of Gifts Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-706-Acceptance-of-Gifts-Policy-2.docx"
+                    },
+                    {
+                        "number": "708",
+                        "name": "Transportation Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway_708-Transportation-Policy-1.docx"
+                    },
+                    {
+                        "number": "709",
+                        "name": "Student Transportation Safety",
+                        "url": "/s/Gateway-STEM-709-Field-Trips-and-Travel-Policy-709.docx"
+                    },
+                    {
+                        "number": "711",
+                        "name": "Gateway STEM Academy Credit Card Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Credit-Card-Policy-711-1.docx"
+                    },
+                    {
+                        "number": "712",
+                        "name": "Electronic Transfer of Funds",
+                        "url": "/s/_Electronic-Transfer-of-Funds-712docx.pdf"
+                    },
+                    {
+                        "number": "721",
+                        "name": "Uniform Grant Guidance Policy",
+                        "url": "/s/NON-INSTRUCTIONAL-OPERATIONS-AND-BUSINESS-SERVICES-UNIFORM-GRANT-GUIDANCE-POLICY-REGARDING-FEDERAL-R.pdf"
+                    },
+                ]
+            },
+            "800": {
+                "title": "Buildings and Sites",
+                "policies": [
+                    {
+                        "number": "801",
+                        "name": "EQUAL ACCESS TO SCHOOL FACILITIES",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Equal-Access-to-School-Facilities-Policy-801-3-1.docx"
+                    },
+                    {
+                        "number": "804",
+                        "name": "LEAD TESTING POLICY",
+                        "url": "https://www.gatewaystemacademy.org/s/_804-Lead-in-Water-Testing-Policy-3.docx"
+                    },
+                    {
+                        "number": "806",
+                        "name": "Crisis Management Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Crisis-Management-Policy-3.docx"
+                    },
+                    {
+                        "number": "807",
+                        "name": "PURCHASING, PROCUREMENT, AND CONTRACTING",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Procurement-Policy-2-1.docx"
+                    }
+                ]
+            },
+            "900": {
+                "title": "Community Relations",
+                "policies": [
+                    {
+                        "number": "903",
+                        "name": "Gateway STEM Visitor Policy",
+                        "url": "https://www.gatewaystemacademy.org/s/Gateway-Visitor-Policy-111125-2.docx"
+                    },
+                ]
+            }
+        };
+
+        function renderPolicies() {
+            const container = document.getElementById('gateway-policies-container');
+            container.innerHTML = '';
+
+            // Sort series by number
+            const seriesNumbers = Object.keys(gatewayPoliciesData).sort((a, b) => parseInt(a) - parseInt(b));
+
+            seriesNumbers.forEach(seriesNum => {
+                const series = gatewayPoliciesData[seriesNum];
+
+                const seriesDiv = document.createElement('div');
+                seriesDiv.className = 'gateway-policy-series';
+
+                const title = document.createElement('h2');
+                title.className = 'gateway-series-title';
+                title.textContent = `${seriesNum} Series - ${series.title}`;
+
+                const list = document.createElement('ul');
+                list.className = 'gateway-policy-list';
+
+                series.policies.forEach(policy => {
+                    const item = document.createElement('li');
+                    item.className = 'gateway-policy-item';
+
+                    if (policy.url && policy.url.trim() !== '') {
+                        const link = document.createElement('a');
+                        link.href = policy.url;
+                        if (policy.url.startsWith('http')) {
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                        }
+                        link.innerHTML = `<span class="gateway-policy-number">${policy.number}</span> - ${policy.name}`;
+                        item.appendChild(link);
+                    } else {
+                        const span = document.createElement('span');
+                        span.innerHTML = `<span class="gateway-policy-number">${policy.number}</span> - ${policy.name}`;
+                        item.appendChild(span);
+                    }
+
+                    list.appendChild(item);
+                });
+
+                seriesDiv.appendChild(title);
+                seriesDiv.appendChild(list);
+                container.appendChild(seriesDiv);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderPolicies);
+    </script>
+</body>
+
+</html>

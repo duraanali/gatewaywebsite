@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Gateway STEM Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #2c3e50;
+            line-height: 1.7;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .gateway-container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .gateway-hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .gateway-hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.25;
+            z-index: 1;
+        }
+
+        .gateway-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.85) 0%, rgba(42, 82, 152, 0.75) 100%);
+            z-index: 2;
+        }
+
+        .gateway-hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 2rem 0;
+            margin: 0 auto;
+        }
+
+        .gateway-hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            color: white !important;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .gateway-hero-content p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .gateway-hero-accent {
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            margin: 2rem auto;
+            border-radius: 3px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        /* Introduction Section */
+        .gateway-intro {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gateway-intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .gateway-intro-text h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .gateway-intro-text p {
+            font-size: 1.15rem;
+            color: #5a6c7d;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .gateway-intro-text strong {
+            color: #DC143C;
+            font-weight: 600;
+        }
+
+        .gateway-intro-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .gateway-intro-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Mission & Vision Section */
+        .gateway-mission-vision {
+            background: #f5f7fa;
+            padding: 6rem 2rem;
+        }
+
+        .gateway-mission-vision-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gateway-mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .gateway-mv-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .gateway-mv-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            border-top: 4px solid;
+            border-image: linear-gradient(to right, #DC143C, #00BFFF, #4CAF50) 1;
+        }
+
+        .gateway-mv-card h2 {
+            font-size: 2rem;
+            color: #DC143C;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .gateway-mv-card p {
+            font-size: 1.1rem;
+            color: #5a6c7d;
+            line-height: 1.8;
+        }
+
+        .gateway-mv-image-wrapper {
+            grid-column: 1 / -1;
+            margin-top: 2rem;
+        }
+
+        .gateway-mv-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Core Values Section */
+        .gateway-values {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gateway-values-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gateway-values-header h1 {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .gateway-values-header::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            margin: 2rem auto 0;
+            border-radius: 2px;
+        }
+
+        .gateway-values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .gateway-value-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gateway-value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gateway-value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gateway-value-card:hover::before {
+            opacity: 1;
+        }
+
+        .gateway-value-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: #00BFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .gateway-value-card h3 {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .gateway-value-card p {
+            font-size: 1rem;
+            color: #5a6c7d;
+            line-height: 1.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .gateway-hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .gateway-hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .gateway-intro-grid,
+            .gateway-mv-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gateway-mv-image-wrapper {
+                grid-column: 1;
+            }
+
+            .gateway-values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gateway-hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gateway-hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .gateway-hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .gateway-intro,
+            .gateway-mission-vision,
+            .gateway-values {
+                padding: 3rem 1.5rem;
+            }
+
+            .gateway-intro-text h2,
+            .gateway-mv-card h2 {
+                font-size: 1.8rem;
+            }
+
+            .gateway-values-header h1 {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="gateway-hero">
+        <img src="https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483406460-AK50BZMPCJKR4VWQPONY/59530.jpg"
+            alt="Gateway STEM Academy" class="gateway-hero-image">
+        <div class="gateway-hero-overlay"></div>
+        <div class="gateway-hero-content">
+            <h1>About Gateway STEM Academy</h1>
+            <div class="gateway-hero-accent"></div>
+            <p>Empowering every student through hands-on, inquiry-based learning in science, technology,
+                engineering, and mathematics.</p>
+        </div>
+    </section>
+
+    <div class="gateway-container">
+        <!-- Introduction Section -->
+        <section class="gateway-intro">
+            <div class="gateway-intro-grid">
+                <div class="gateway-intro-text">
+                    <h2>Welcome to Gateway STEM Academy</h2>
+                    <p>Gateway STEM Academy is a <strong>public K–8 charter school in St. Paul, Minnesota</strong>,
+                        dedicated to empowering every student through <strong>hands-on, inquiry-based learning in
+                            science, technology, engineering, and mathematics (STEM)</strong>.</p>
+                    <p>We believe that curiosity, creativity, and critical thinking are the foundations of lifelong
+                        success. Our classrooms are places where students build, design, question, and
+                        innovate—preparing them to thrive in a rapidly changing world.</p>
+                </div>
+                <div>
+                    <img src="https://images.squarespace-cdn.com/content/6982d468445af648a6e07254/1770181737373-HK5XTRRD0YYA7YPJSF2S/IMG_7645.jpg?content-type=image%2Fjpeg"
+                        alt="Kindergarten Reading Table" class="gateway-intro-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision Section -->
+        <section class="gateway-mission-vision">
+            <div class="gateway-mission-vision-container">
+                <div class="gateway-mv-grid">
+                    <div class="gateway-mv-card">
+                        <h2>Our Mission</h2>
+                        <p>To provide a rigorous, student-centered education that integrates science, technology,
+                            engineering, and mathematics in every classroom, cultivating curiosity, collaboration, and
+                            confidence so each child reaches their full potential.</p>
+                    </div>
+                    <div class="gateway-mv-card">
+                        <h2>Our Vision</h2>
+                        <p>To nurture the next generation of problem-solvers, innovators, and leaders who use knowledge
+                            and compassion to make a positive impact in their communities and beyond.</p>
+                    </div>
+                </div>
+                <div class="gateway-mv-image-wrapper">
+                    <img src="https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483406477-WY435P73LJX839V3MRQA/IMG_7645.jpg"
+                        alt="Students Learning" class="gateway-mv-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values Section -->
+        <section class="gateway-values">
+            <div class="gateway-values-header">
+                <h1>Our Core Values</h1>
+            </div>
+            <div class="gateway-values-grid" id="gateway-values-container">
+                <!-- Values will be dynamically inserted here -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const gatewayValuesData = [
+            {
+                "title": "Innovation",
+                "description": "We encourage creative thinking and exploration through hands-on, project-based learning.",
+                "icon": "💡"
+            },
+            {
+                "title": "Equity",
+                "description": "We value diversity and provide access to quality education for every learner.",
+                "icon": "⚖️"
+            },
+            {
+                "title": "Integrity",
+                "description": "We teach responsibility, honesty, and ethical decision-making.",
+                "icon": "🛡️"
+            },
+            {
+                "title": "Collaboration",
+                "description": "We work together—students, families, and staff—to build a supportive community.",
+                "icon": "🤝"
+            },
+            {
+                "title": "Excellence",
+                "description": "We strive for academic rigor, curiosity, and continuous improvement.",
+                "icon": "⭐"
+            }
+        ];
+
+        function renderValues() {
+            const container = document.getElementById('gateway-values-container');
+            container.innerHTML = '';
+
+            gatewayValuesData.forEach((value, index) => {
+                const card = document.createElement('div');
+                card.className = 'gateway-value-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                card.style.opacity = '0';
+
+                card.innerHTML = `
+                    <div class="gateway-value-icon">${value.icon}</div>
+                    <h3>${value.title}</h3>
+                    <p>${value.description}</p>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Intersection Observer for scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.gateway-mv-card, .gateway-value-card, .gateway-intro-text, .gateway-intro-image').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderValues();
+            initScrollAnimations();
+        });
+    </script>
+</body>
+
+</html>

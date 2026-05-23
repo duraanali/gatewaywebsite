@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Directory - Gateway STEM Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .gateway-container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .gateway-main-wrapper {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .gateway-sidebar {
+            width: 320px;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 2rem;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+            border-top: 4px solid #DC143C;
+        }
+
+        .gateway-sidebar h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1.75rem;
+            color: #DC143C;
+            border-bottom: 3px solid #00BFFF;
+            padding-bottom: 0.75rem;
+            position: relative;
+        }
+
+        .gateway-sidebar h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #4CAF50;
+        }
+
+        .gateway-filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .gateway-filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .gateway-search-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .gateway-search-input:focus {
+            outline: none;
+            border-color: #00BFFF;
+            box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.1);
+            background: white;
+        }
+
+        .gateway-filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .gateway-filter-btn {
+            padding: 0.625rem 1.125rem;
+            border: 2px solid #e0e6ed;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.25s ease;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        .gateway-filter-btn:hover {
+            border-color: #00BFFF;
+            color: #00BFFF;
+            background: #f0f9ff;
+            transform: translateY(-1px);
+        }
+
+        .gateway-filter-btn.active {
+            background: #00BFFF;
+            color: white;
+            border-color: #00BFFF;
+            box-shadow: 0 2px 6px rgba(0, 191, 255, 0.3);
+        }
+
+        .gateway-reset-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: #DC143C;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gateway-reset-btn:hover {
+            background: #B71C1C;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.4);
+        }
+
+        .gateway-content {
+            flex: 1;
+        }
+
+        .gateway-section {
+            margin-bottom: 3rem;
+        }
+
+        .gateway-section-title {
+            font-size: 2.25rem;
+            color: #DC143C;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            position: relative;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .gateway-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            border-radius: 2px;
+        }
+
+        .gateway-staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .gateway-staff-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-top: 3px solid transparent;
+            position: relative;
+        }
+
+        .gateway-staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gateway-staff-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .gateway-staff-card:hover::before {
+            opacity: 1;
+        }
+
+        .gateway-staff-card.hidden,
+        .gateway-no-results.hidden {
+            display: none;
+        }
+
+        .gateway-staff-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gateway-staff-image.placeholder {
+            object-fit: contain;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .gateway-staff-info {
+            padding: 1.75rem 1.5rem;
+        }
+
+        .gateway-staff-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #DC143C;
+            margin-bottom: 0.5rem;
+        }
+
+        .gateway-staff-title {
+            font-size: 0.95rem;
+            color: #5a6c7d;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .gateway-no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .gateway-no-results-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gateway-no-results p {
+            color: #5a6c7d;
+            font-weight: 500;
+        }
+
+        .gateway-results-count {
+            background: white;
+            padding: 1.25rem 1.75rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            color: #34495e;
+            font-weight: 500;
+            border-left: 4px solid #00BFFF;
+            font-size: 1.05rem;
+        }
+
+        .gateway-results-count strong {
+            color: #DC143C;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        @media (max-width: 968px) {
+            .gateway-main-wrapper {
+                flex-direction: column;
+            }
+
+            .gateway-sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .gateway-staff-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gateway-staff-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gateway-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .gateway-section-title {
+                font-size: 1.75rem;
+            }
+
+            .gateway-sidebar {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gateway-container">
+
+        <div class="gateway-main-wrapper">
+            <aside class="gateway-sidebar">
+                <h2>Filters</h2>
+
+                <div class="gateway-filter-group">
+                    <label for="gateway-search">Search by Name</label>
+                    <input type="text" id="gateway-search" class="gateway-search-input" placeholder="Type a name...">
+                </div>
+
+                <div class="gateway-filter-group">
+                    <label>Filter by Department</label>
+                    <div class="gateway-filter-buttons">
+                        <button class="gateway-filter-btn" data-filter="department" data-value="all">All</button>
+                        <button class="gateway-filter-btn" data-filter="department"
+                            data-value="Administration">Administration</button>
+                        <button class="gateway-filter-btn" data-filter="department"
+                            data-value="Teaching">Teaching</button>
+                        <button class="gateway-filter-btn" data-filter="department"
+                            data-value="Support">Support</button>
+                    </div>
+                </div>
+
+                <div class="gateway-filter-group">
+                    <label>Filter by Grade</label>
+                    <div class="gateway-filter-buttons">
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="all">All</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="K">Kindergarten</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="1">1st Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="2">2nd Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="3">3rd Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="4">4th Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="5">5th Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="6">6th Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="7">7th Grade</button>
+                        <button class="gateway-filter-btn" data-filter="grade" data-value="8">8th Grade</button>
+                    </div>
+                </div>
+
+                <button class="gateway-reset-btn" id="gateway-reset">Reset Filters</button>
+            </aside>
+
+            <main class="gateway-content">
+                <div class="gateway-results-count" id="gateway-results-count">
+                    Showing <strong id="gateway-count">0</strong> staff members
+                </div>
+
+                <div id="gateway-staff-container">
+                    <!-- Staff cards will be dynamically inserted here -->
+                </div>
+
+                <div class="gateway-no-results hidden" id="gateway-no-results">
+                    <div class="gateway-no-results-icon">🔍</div>
+                    <p>No staff members found matching your filters.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Staff Data
+        const gatewayStaffData = {
+            "administration": [
+                {
+                    "name": "Mohamed Ahmed",
+                    "title": "Executive Director",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Jama Bulhan",
+                    "title": "Assistant Principal",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/689d5346-c413-4151-b845-d9608699404d/Bulhan+Jama.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Brandon Willcox",
+                    "title": "Curriculum Director/Instructional Coach",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/a8e88a78-af3f-4a91-82fd-cff8109de921/Willcox+Brandon.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Tracey Ober",
+                    "title": "Administrative Services Manager",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/a85ad277-1910-4df6-89e3-c0a98e3e9d37/Ober+Tracey.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Nimco Ali",
+                    "title": "Administrative Staff",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Katherine Docken",
+                    "title": "Special Education Director",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Julie Sell",
+                    "title": "Special Education Coordinator",
+                    "department": "Administration",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                }
+            ],
+            "team": [
+                {
+                    "name": "Farhiya Yusuf",
+                    "title": "Kindergarten Teacher",
+                    "department": "Teaching",
+                    "grade": "K",
+                    "image": "https://images.squarespace-cdn.com/content/6982d468445af648a6e07254/47f5039a-9a90-4d7e-92e0-7611f8d7feb0/farhiya.png?content-type=image%2Fpng"
+                },
+                {
+                    "name": "Aisha Aden",
+                    "title": "1st Grade Teacher",
+                    "department": "Teaching",
+                    "grade": "1",
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/3fe343bf-3709-427a-850e-32e5cf9c9c6f/Aden+Aisha.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Khadra Kheyre",
+                    "title": "2nd Grade Teacher",
+                    "department": "Teaching",
+                    "grade": "2",
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Mary Harris",
+                    "title": "3rd Grade Teacher",
+                    "department": "Teaching",
+                    "grade": "3",
+                    "image": "https://images.squarespace-cdn.com/content/6982d468445af648a6e07254/3d836b63-7658-4e9f-9af8-9353c8bf7308/Harris.png?content-type=image%2Fpng"
+                },
+                {
+                    "name": "Valerie Foster",
+                    "title": "4th Grade Teacher",
+                    "department": "Teaching",
+                    "grade": "4",
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/1bdf9dd4-1228-4979-9b2e-2ae1b2b3128e/Foster+Valerie.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Ladan Mohamed",
+                    "title": "5th Grade Teacher",
+                    "department": "Teaching",
+                    "grade": "5",
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/9dcac2da-d343-4e2a-9401-0c6e8c3e8194/Mohamed+Ladan.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Mohamed Mohamed",
+                    "title": "6th Grade Teacher / Math",
+                    "department": "Teaching",
+                    "grade": "6",
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/c8803dd8-3c85-4802-b5ae-9ed0bc050c5c/Mohamed+Mohamed.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Nasro Mahamud",
+                    "title": "7th Grade Teacher / Social Studies",
+                    "department": "Teaching",
+                    "grade": "7",
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/b7dffa47-e298-4730-af65-9877812499ba/Nasro+Mahamud.PNG?content-type=image%2Fpng"
+                },
+                {
+                    "name": "Emma Elling",
+                    "title": "8th Grade Teacher / ELA",
+                    "department": "Teaching",
+                    "grade": "8",
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Peter Soderlund",
+                    "title": "Science Teacher",
+                    "department": "Teaching",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Hawa Mohamed",
+                    "title": "K-8 STEM Teacher",
+                    "department": "Teaching",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/31121795-c035-4cec-bfb9-66752fdeb259/Mohamed+Hawa.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Paul Krengel",
+                    "title": "K-8 Physical Education Teacher",
+                    "department": "Teaching",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/c8b066d6-a762-448e-a556-9c3040c9579e/Krengel+Paul.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Pat Soberg",
+                    "title": "ELL Coordinator / Student Services / District Assessment Coordinator",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/9841575a-a8fa-4ec4-8642-571c69209c18/Soberg+Pat.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Jon Rossum",
+                    "title": "Special Education",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/f2245d31-1ef5-4d4b-96e1-dfda99ce34d5/Rossum.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Jim Filter",
+                    "title": "Special Education",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/92df64a4-5cda-4381-940f-97b267b15869/Filter+Jim.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Abdirahman Abdikarim",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Amina Abdullahi",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Dahabo Ade",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/6a715629-bb45-4adc-a51b-166ddeba4116/Ade+Dahabo.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Layla Ahmed",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Muscab Ahmed",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/9c32f09b-6585-4548-b50a-2788e7166e63/Ahmed+Muscab.JPG?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Abdullahi Ayuub",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/14d2ab2c-62ce-4235-a51b-c380a41eccef/Ayuub+Abdullahi.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Abdirahim Hanshi",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/47df0f64-7a1b-4679-8006-45cc7e7ec178/Hanshi+Abdirahman.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Amino Hassan",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Hano Hassan",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Ubah Hassan",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/5027aed1-2fed-46c8-990b-fd47b7e616bd/Hassan+Ubah.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Khadra Jama",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/2a5ea799-cfff-40eb-9dc9-9d33459b3c4a/Jama+K.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Jamila Mohamed",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/99cab478-922d-4ab7-9dab-cfe7a552d581/Mohamed+Jamila.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Abdikarim Muktar",
+                    "title": "Security",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                },
+                {
+                    "name": "Najma Omar",
+                    "title": "Paraprofessional",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/b9b000d7-9b4b-4ec6-9aa7-32854f3ed46d/Omar+Najma.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Maryan Yussuf",
+                    "title": "Receptionist / Student Info",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/6972f5b8ab5dc85c1715ed3d/b66a14d6-ea27-48a9-92b9-685a92ca7c62/Yussuf+M.jpg?content-type=image%2Fjpeg"
+                },
+                {
+                    "name": "Ian Jovan",
+                    "title": "IT Tech",
+                    "department": "Support",
+                    "grade": null,
+                    "image": "https://images.squarespace-cdn.com/content/v1/6982d468445af648a6e07254/1770181754165-BTHZX8YPJVXFSF5F1TXT/logoicono1.gif?format=1500w"
+                }
+            ]
+        };
+
+        // Filter State
+        let gatewayFilters = {
+            search: '',
+            department: 'all',
+            grade: 'all'
+        };
+
+        // Initialize
+        function gatewayInit() {
+            renderStaff();
+            setupEventListeners();
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            const searchInput = document.getElementById('gateway-search');
+            const filterButtons = document.querySelectorAll('.gateway-filter-btn');
+            const resetBtn = document.getElementById('gateway-reset');
+
+            searchInput.addEventListener('input', (e) => {
+                gatewayFilters.search = e.target.value.toLowerCase();
+                renderStaff();
+            });
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filterType = btn.dataset.filter;
+                    const filterValue = btn.dataset.value;
+
+                    // Update active state
+                    document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+
+                    // Update filter
+                    gatewayFilters[filterType] = filterValue;
+                    renderStaff();
+                });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                gatewayFilters = {
+                    search: '',
+                    department: 'all',
+                    grade: 'all'
+                };
+                searchInput.value = '';
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.value === 'all') {
+                        btn.classList.add('active');
+                    }
+                });
+                renderStaff();
+            });
+
+            // Set initial active states
+            document.querySelectorAll('[data-value="all"]').forEach(btn => {
+                btn.classList.add('active');
+            });
+        }
+
+        // Filter Staff
+        function filterStaff(staff) {
+            return staff.filter(person => {
+                // Search filter
+                if (gatewayFilters.search) {
+                    const matchesSearch = person.name.toLowerCase().includes(gatewayFilters.search) ||
+                        person.title.toLowerCase().includes(gatewayFilters.search);
+                    if (!matchesSearch) return false;
+                }
+
+                // Department filter
+                if (gatewayFilters.department !== 'all') {
+                    if (person.department !== gatewayFilters.department) return false;
+                }
+
+                // Grade filter
+                if (gatewayFilters.grade !== 'all') {
+                    if (person.grade !== gatewayFilters.grade) return false;
+                }
+
+                return true;
+            });
+        }
+
+        // Render Staff
+        function renderStaff() {
+            const container = document.getElementById('gateway-staff-container');
+            const noResults = document.getElementById('gateway-no-results');
+            const countElement = document.getElementById('gateway-count');
+
+            // Combine all staff
+            const allStaff = [...gatewayStaffData.administration, ...gatewayStaffData.team];
+
+            // Filter staff
+            const filteredStaff = filterStaff(allStaff);
+
+            // Update count
+            countElement.textContent = filteredStaff.length;
+
+            // Clear container
+            container.innerHTML = '';
+
+            if (filteredStaff.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            // Group by department for display
+            const grouped = {
+                'Administration': [],
+                'Teaching': [],
+                'Support': []
+            };
+
+            filteredStaff.forEach(person => {
+                grouped[person.department].push(person);
+            });
+
+            // Render sections
+            Object.keys(grouped).forEach(dept => {
+                if (grouped[dept].length === 0) return;
+
+                const section = document.createElement('div');
+                section.className = 'gateway-section';
+
+                const title = document.createElement('h2');
+                title.className = 'gateway-section-title';
+                title.textContent = dept;
+                section.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'gateway-staff-grid';
+
+                grouped[dept].forEach(person => {
+                    const card = createStaffCard(person);
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+        }
+
+        // Create Staff Card
+        function createStaffCard(person) {
+            const card = document.createElement('div');
+            card.className = 'gateway-staff-card';
+
+            const image = document.createElement('img');
+            image.className = 'gateway-staff-image';
+            if (person.image.includes('logoicono1.gif')) {
+                image.classList.add('placeholder');
+            }
+            image.src = person.image;
+            image.alt = person.name;
+            image.loading = 'lazy';
+
+            const info = document.createElement('div');
+            info.className = 'gateway-staff-info';
+
+            const name = document.createElement('div');
+            name.className = 'gateway-staff-name';
+            name.textContent = person.name;
+
+            const title = document.createElement('div');
+            title.className = 'gateway-staff-title';
+            title.textContent = person.title;
+
+            info.appendChild(name);
+            info.appendChild(title);
+            card.appendChild(image);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        // Initialize on load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', gatewayInit);
+        } else {
+            gatewayInit();
+        }
+    </script>
+</body>
+
+</html>

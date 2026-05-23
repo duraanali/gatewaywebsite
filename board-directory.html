@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Board - Gateway STEM Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .gateway-container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .gateway-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gateway-header h1 {
+            font-size: 3rem;
+            color: #DC143C;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .gateway-header p {
+            font-size: 1.2rem;
+            color: #5a6c7d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gateway-header::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            margin: 2rem auto 0;
+            border-radius: 2px;
+        }
+
+        .gateway-board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gateway-board-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border-top: 3px solid transparent;
+        }
+
+        .gateway-board-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #DC143C 0%, #00BFFF 50%, #4CAF50 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gateway-board-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        .gateway-board-card:hover::before {
+            opacity: 1;
+        }
+
+        .gateway-board-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            display: block;
+        }
+
+        .gateway-board-info {
+            padding: 2rem;
+        }
+
+        .gateway-board-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #DC143C;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .gateway-board-role {
+            font-size: 1rem;
+            color: #00BFFF;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .gateway-board-title {
+            font-size: 0.95rem;
+            color: #5a6c7d;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .gateway-board-title:empty {
+            display: none;
+        }
+
+        @media (max-width: 968px) {
+            .gateway-board-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .gateway-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gateway-board-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gateway-container {
+                padding: 2rem 1rem;
+            }
+
+            .gateway-header h1 {
+                font-size: 2rem;
+            }
+
+            .gateway-header {
+                margin-bottom: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gateway-container">
+        <div class="gateway-header">
+            <h1>Meet The Board</h1>
+            <p>Gateway STEM Academy School Board Members</p>
+        </div>
+
+        <div class="gateway-board-grid" id="gateway-board-container">
+            <!-- Board members will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Board Member Data
+        const gatewayBoardData = [
+            {
+                "name": "Abdirahman Mukhtar",
+                "role": "Chair",
+                "title": "",
+                "image": "https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483416069-UDKJFBKCLD1XW5LIC94W/Untitled+design.png"
+            },
+            {
+                "name": "Abdisalan Osman",
+                "role": "Treasurer",
+                "title": "",
+                "image": "https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483416077-YOXRYKZGKG22LP4D4L5S/Untitled+design.png"
+            },
+            {
+                "name": "Fathiyo Abdullah",
+                "role": "Parent",
+                "title": "Director",
+                "image": "https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483416088-9W2YG7W8NRW1Q0RF6LIJ/Untitled+design.png"
+            },
+            {
+                "name": "Hamdi Ali",
+                "role": "Community Member",
+                "title": "Director",
+                "image": "https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483416097-4LWTJL0FXMNTNNDFBC9I/Untitled+design.png"
+            },
+            {
+                "name": "Harris Marry",
+                "role": "Teacher",
+                "title": "Director",
+                "image": "https://images.squarespace-cdn.com/content/v1/692be14a30457c6294f6c980/1764483416105-PCSXKYYCL4CJ03DZB0HU/Untitled+design.png"
+            }
+        ];
+
+        // Initialize
+        function gatewayInit() {
+            renderBoard();
+        }
+
+        // Render Board Members
+        function renderBoard() {
+            const container = document.getElementById('gateway-board-container');
+            container.innerHTML = '';
+
+            gatewayBoardData.forEach(member => {
+                const card = createBoardCard(member);
+                container.appendChild(card);
+            });
+        }
+
+        // Create Board Card
+        function createBoardCard(member) {
+            const card = document.createElement('div');
+            card.className = 'gateway-board-card';
+
+            const image = document.createElement('img');
+            image.className = 'gateway-board-image';
+            image.src = member.image;
+            image.alt = member.name;
+            image.loading = 'lazy';
+
+            const info = document.createElement('div');
+            info.className = 'gateway-board-info';
+
+            const name = document.createElement('div');
+            name.className = 'gateway-board-name';
+            name.textContent = member.name;
+
+            const role = document.createElement('div');
+            role.className = 'gateway-board-role';
+            role.textContent = member.role;
+
+            const title = document.createElement('div');
+            title.className = 'gateway-board-title';
+            title.textContent = member.title || '';
+
+            info.appendChild(name);
+            info.appendChild(role);
+            if (member.title) {
+                info.appendChild(title);
+            }
+            card.appendChild(image);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', gatewayInit);
+    </script>
+</body>
+
+</html>
